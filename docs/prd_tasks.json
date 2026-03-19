@@ -1,0 +1,176 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Create desktop JPG batch crop MVP",
+      "status": "done",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Desktop UI allows selecting multiple JPG files",
+        "User can set one crop rectangle and apply it to all selected images",
+        "Bulk save writes cropped JPG files to an output directory"
+      ],
+      "deliverables": [
+        "app/main.py",
+        "app/cropper.py"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Migrate MVP UI to Electron with validation",
+      "status": "done",
+      "dependencies": [
+        "T1"
+      ],
+      "acceptance_criteria": [
+        "Desktop UI allows selecting multiple JPG files in Electron",
+        "Preview image displays crop bounds and validates rectangle",
+        "Bulk save writes cropped JPG files to an output directory with status feedback"
+      ],
+      "deliverables": [
+        "electron/main.js",
+        "electron/preload.js",
+        "renderer/index.html",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "Package and document usage",
+      "status": "todo",
+      "dependencies": [
+        "T1"
+      ],
+      "acceptance_criteria": [
+        "README includes setup and run instructions",
+        "Requirements file lists dependencies",
+        "App can be launched with one command"
+      ],
+      "deliverables": [
+        "README.md",
+        "requirements.txt"
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "Support folder-based JPG selection",
+      "status": "done",
+      "dependencies": [
+        "T2"
+      ],
+      "acceptance_criteria": [
+        "User can select a folder as an input source",
+        "JPG files from the selected folder are added to the file list",
+        "Bulk crop and save works with folder-selected files"
+      ],
+      "deliverables": [
+        "electron/main.js",
+        "electron/preload.js",
+        "renderer/index.html",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T5",
+      "title": "Add original-name save option and preview switching",
+      "status": "done",
+      "dependencies": [
+        "T4"
+      ],
+      "acceptance_criteria": [
+        "User can choose to save cropped outputs with original source filenames",
+        "Selected file list allows switching preview between images",
+        "Bulk crop/save still succeeds after switching preview images"
+      ],
+      "deliverables": [
+        "electron/main.js",
+        "renderer/index.html",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "Per-image crop workflow with Enter-to-next",
+      "status": "done",
+      "dependencies": [
+        "T5"
+      ],
+      "acceptance_criteria": [
+        "Each selected image stores its own crop rectangle",
+        "Pressing Enter saves current image crop and jumps to next image",
+        "Next image starts with no crop dimensions until user crops it"
+      ],
+      "deliverables": [
+        "electron/main.js",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "Make preview scale with window size",
+      "status": "done",
+      "dependencies": [
+        "T6"
+      ],
+      "acceptance_criteria": [
+        "Preview canvas grows when app window is enlarged or fullscreen",
+        "Preview canvas shrinks when window is reduced",
+        "Crop overlay remains aligned after resize"
+      ],
+      "deliverables": [
+        "renderer/index.html",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T8",
+      "title": "Fix preview rendering after responsive resize",
+      "status": "done",
+      "dependencies": [
+        "T7"
+      ],
+      "acceptance_criteria": [
+        "Preview area retains non-zero size after toolbar wraps",
+        "Canvas dimensions recover with fallback if container reports zero",
+        "Selected image is visible after file selection"
+      ],
+      "deliverables": [
+        "renderer/index.html",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T9",
+      "title": "Harden preview loading reliability",
+      "status": "done",
+      "dependencies": [
+        "T8"
+      ],
+      "acceptance_criteria": [
+        "Preview canvas consistently receives usable size in current layout",
+        "Image load failures surface explicit status errors",
+        "Image file paths are converted to robust file URLs for renderer loading"
+      ],
+      "deliverables": [
+        "renderer/index.html",
+        "renderer/renderer.js"
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "Reverse bulk save processing order",
+      "status": "done",
+      "dependencies": [
+        "T9"
+      ],
+      "acceptance_criteria": [
+        "Bulk save processes files in reverse order of selected list",
+        "Output file timestamps allow source-order alignment in newest-first views",
+        "Bulk crop export still succeeds with per-image crop data"
+      ],
+      "deliverables": [
+        "electron/main.js"
+      ]
+    }
+  ]
+}

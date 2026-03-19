@@ -1,0 +1,19 @@
+{
+  "name": "cropper-electron",
+  "version": "0.1.0",
+  "description": "Electron JPG cropper for ecommerce batch workflows",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "start:sandbox": "electron .",
+    "check": "node --check electron/main.js && node --check electron/preload.js && node --check renderer/renderer.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6"
+  }
+}

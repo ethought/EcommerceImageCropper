@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecommerce JPG Cropper</title>
+    <style>
+      html {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #181818;
+        color: #f0f0f0;
+        height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        align-items: center;
+        border-bottom: 1px solid #2a2a2a;
+        flex-wrap: wrap;
+      }
+      button, input {
+        padding: 7px 9px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background: #222;
+        color: #f0f0f0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        height: 100%;
+        min-height: 0;
+      }
+      .panel {
+        border-right: 1px solid #2a2a2a;
+        padding: 10px;
+        overflow: auto;
+      }
+      #fileList {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      #fileList li {
+        padding: 6px 4px;
+        border-bottom: 1px solid #2a2a2a;
+        font-size: 13px;
+        word-break: break-all;
+        cursor: pointer;
+      }
+      #fileList li:hover {
+        background: #242424;
+      }
+      #fileList li.active {
+        background: #2c3a2f;
+      }
+      .canvas-wrap {
+        position: relative;
+        padding: 10px;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      canvas {
+        background: #101010;
+        border: 1px solid #2a2a2a;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .status {
+        padding: 0 10px 10px 10px;
+        color: #b8f7c9;
+      }
+      .muted {
+        color: #bdbdbd;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button id="selectBtn">Select JPGs</button>
+      <button id="selectFolderBtn">Select Folder</button>
+      <button id="outputBtn">Choose Output Folder</button>
+      <button id="saveBtn">Bulk Crop + Save</button>
+      <label><input id="preserveNameCheckbox" type="checkbox" /> Save as original names</label>
+      <label>Quality <input id="qualityInput" type="number" min="70" max="100" value="92" /></label>
+      <label>Left <input id="leftInput" type="number" value="0" /></label>
+      <label>Top <input id="topInput" type="number" value="0" /></label>
+      <label>Right <input id="rightInput" type="number" value="0" /></label>
+      <label>Bottom <input id="bottomInput" type="number" value="0" /></label>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <h3>Selected JPG Files</h3>
+        <ul id="fileList"></ul>
+        <p class="muted" id="outputPathLabel">Output folder: not selected</p>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="previewCanvas"></canvas>
+      </div>
+    </div>
+    <div class="status" id="statusText">Select JPG files to begin.</div>
+    <script src="./renderer.js"></script>
+  </body>
+  </html>
